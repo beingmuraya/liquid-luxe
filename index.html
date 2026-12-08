@@ -1,92 +1,20 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liquid Luxe | Drinks & More</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liquid Luxe</title>
 <style>
-:root{--bg:#10100f;--panel:#191917;--gold:#d8b66a;--cream:#f3eee4;--muted:#b6b0a5;--line:#33332f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;background:#10100feF;border-bottom:1px solid var(--line);z-index:5;padding:15px 6%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:Georgia,serif;font-size:1.45rem;letter-spacing:2px;color:var(--gold)}nav a{color:var(--cream);text-decoration:none;margin-left:18px;font-size:.95rem}
-button,.button{border:0;background:var(--gold);color:#181510;padding:12px 17px;border-radius:8px;font-weight:700;cursor:pointer}
-.hero{padding:70px 6% 65px;min-height:360px;background:linear-gradient(100deg,#111 0%,#111c 48%,#1117),radial-gradient(ellipse at 80% 20%,#70552b 0%,#191917 55%);display:flex;align-items:center}
-.hero h1{font:clamp(2.6rem,6vw,5rem) Georgia,serif;line-height:1.02;margin:12px 0;color:var(--cream);max-width:720px}
-.hero p{color:var(--muted);max-width:560px;font-size:1.1rem;line-height:1.6}.eyebrow{letter-spacing:3px;color:var(--gold);font-size:.8rem;text-transform:uppercase}
-main{padding:35px 6%}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}
-h2{font:2rem Georgia,serif}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.product-art{height:160px;border-radius:10px;background:linear-gradient(145deg,#3b3325,#171716);display:grid;place-items:center;font-size:3.6rem}
-.card h3{margin:0;font:1.3rem Georgia,serif}.card p{margin:0;color:var(--muted);line-height:1.45}
-.price{color:var(--gold);font-weight:800}.card button{margin-top:auto}
-#cart{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:12px;margin-top:30px}
-.cart-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-row button{padding:6px 10px}.cart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-form{display:grid;gap:12px;max-width:600px}input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#111;color:var(--cream)}label{font-size:.9rem;color:var(--muted)}
-footer{padding:30px 6%;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-.notice{border:1px solid #66532e;background:#292317;padding:14px;border-radius:10px;color:#e8d8b3;line-height:1.5}
-#ageGate{position:fixed;inset:0;background:#000d;z-index:10;display:none;place-items:center;padding:20px}
-.gate{background:var(--panel);border:1px solid var(--gold);border-radius:16px;max-width:420px;padding:28px;text-align:center}
-.gate h2{color:var(--gold)}.gate p{color:var(--muted);line-height:1.5}
-@media(max-width:650px){header{padding:14px 4%;}nav a{margin-left:10px;font-size:.85rem}.hero{padding:55px 5%}main{padding:28px 5%}.hide-mobile{display:none}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">LIQUID LUXE</div>
-  <nav><a href="#shop">Shop</a><a href="#cart">Cart <span id="cartCount">0</span></a><a href="#contact">Contact</a></nav>
-</header>
-<section class="hero">
-  <div><div class="eyebrow">Taste • Style • Convenience</div>
-    <h1>Your next favourite drink.</h1>
-    <p>Welcome to Liquid Luxe. Explore our beverage collection and place an order with ease. Product availability and delivery details are confirmed with each order.</p>
-    <a class="button" href="#shop">Explore the shop</a>
-  </div>
-</section>
-<main>
-  <div class="notice">Alcohol is only available to customers aged 18 and over. Please drink responsibly. Alcohol orders require age verification and compliance with applicable licensing and delivery rules.</div>
-  <section id="shop">
-    <div class="section-head"><div><div class="eyebrow">Our selection</div><h2>Shop drinks</h2></div><p class="muted">Demo listings — edit products and prices before launch.</p></div>
-    <div class="grid" id="products"></div>
-  </section>
-  <section id="cart">
-    <h2>Your cart</h2><div id="cartItems" class="muted">Your cart is empty.</div>
-    <div class="cart-actions"><button onclick="clearCart()">Clear cart</button></div>
-  </section>
-  <section id="contact" style="padding-top:35px">
-    <h2>Order enquiry</h2><p class="muted">This demo creates an order message for you to copy. It does not charge customers or store orders.</p>
-    <form id="orderForm">
-      <label>Name<input id="customerName" required autocomplete="name" placeholder="Your name"></label>
-      <label>Phone number<input id="customerPhone" required autocomplete="tel" placeholder="Your phone number"></label>
-      <label>Delivery area / address<textarea id="customerAddress" required rows="3" placeholder="Where should the order be delivered?"></textarea></label>
-      <label>Additional notes<textarea id="customerNotes" rows="2" placeholder="Optional notes"></textarea></label>
-      <button type="submit">Prepare order message</button>
-    </form>
-    <div id="orderOutput" style="margin-top:15px"></div>
-  </section>
-</main>
-<footer>© <span id="year"></span> Liquid Luxe. Demo storefront. Add your verified contact details, prices, licences and delivery terms before publishing.</footer>
-<div id="ageGate"><div class="gate"><h2>Welcome to Liquid Luxe</h2><p>Are you 18 years of age or older? Alcohol sales are restricted to adults and may be subject to local laws.</p><button onclick="confirmAge()">Yes, I'm 18+</button> <button onclick="leaveSite()" style="background:#333;color:#eee">No</button></div></div>
+:root{--bg:#10100f;--panel:#191917;--gold:#d8b66a;--cream:#f3eee4;--muted:#b6b0a5;--line:#33332f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,sans-serif}header{position:sticky;top:0;background:#10100fee;border-bottom:1px solid var(--line);padding:15px 6%;display:flex;justify-content:space-between;z-index:2}.logo{font:1.45rem Georgia,serif;letter-spacing:2px;color:var(--gold)}nav a{color:var(--cream);text-decoration:none;margin-left:16px}.hero{padding:65px 6%;background:radial-gradient(ellipse at 80% 20%,#70552b,#191917 55%)}h1{font:clamp(2.6rem,6vw,5rem) Georgia,serif;margin:14px 0}.eyebrow{letter-spacing:3px;color:var(--gold);font-size:.8rem;text-transform:uppercase}main{padding:30px 6%}h2{font:2rem Georgia,serif}.notice{background:#292317;border:1px solid #66532e;color:#e8d8b3;padding:14px;border-radius:10px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}.photo{width:100%;height:185px;object-fit:cover;border-radius:10px;background:#302a20}.card h3{font:1.3rem Georgia,serif;margin:0}.card p,.muted{color:var(--muted)}.price{color:var(--gold);font-weight:bold}button,.button{background:var(--gold);color:#181510;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.card button{margin-top:auto}#cart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:25px}.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}form{display:grid;gap:12px;max-width:600px}input,textarea{background:#111;color:var(--cream);border:1px solid var(--line);padding:12px;border-radius:8px;width:100%}label{color:var(--muted)}footer{padding:28px 6%;border-top:1px solid var(--line);color:var(--muted)}@media(max-width:600px){main{padding:24px 5%}.hero{padding:50px 5%}}
+</style></head><body>
+<header><div class="logo">LIQUID LUXE</div><nav><a href="#shop">Shop</a><a href="#cart">Cart <span id="count">0</span></a><a href="#contact">Contact</a></nav></header>
+<section class="hero"><div class="eyebrow">Taste • Style • Convenience</div><h1>Your next favourite drink.</h1><p class="muted">Browse our beverage collection and send an order enquiry.</p><a class="button" href="#shop">Explore the shop</a></section>
+<main><div class="notice">Alcohol is restricted to adults aged 18 and over. Orders must comply with local licensing, age-verification and delivery rules. Please drink responsibly.</div>
+<section id="shop"><div class="eyebrow">Our selection</div><h2>Shop drinks</h2><p class="muted">Edit product photos and prices in the repository file <b>products.json</b>.</p><div class="grid" id="products">Loading products…</div></section>
+<section id="cart"><h2>Your cart</h2><div id="items" class="muted">Your cart is empty.</div><p id="subtotal" class="price"></p><button onclick="cart={};drawCart()">Clear cart</button></section>
+<section id="contact"><h2>Order enquiry</h2><p class="muted">This demo prepares a message only; it does not charge customers or save orders on a server.</p><form id="form"><label>Name<input id="name" required></label><label>Phone<input id="phone" required></label><label>Delivery area/address<textarea id="address" required></textarea></label><label>Notes<textarea id="notes"></textarea></label><button>Prepare order message</button></form><div id="output"></div></section></main>
+<footer>© <span id="year"></span> Liquid Luxe. Confirm product details, prices, licences and delivery terms before launch.</footer>
 <script>
-const products=[
-{id:1,name:"Jaba Juice",description:"House beverage listing. Confirm ingredients, legal status and availability before publishing.",price:0,emoji:"🥤",category:"Beverage"},
-{id:2,name:"Premium Spirit",description:"Placeholder listing. Replace with a licensed, verified product and description.",price:0,emoji:"🥃",category:"Alcohol"},
-{id:3,name:"Wine Selection",description:"Placeholder listing. Replace with a licensed, verified product and description.",price:0,emoji:"🍷",category:"Alcohol"},
-{id:4,name:"Beer Selection",description:"Placeholder listing. Replace with a licensed, verified product and description.",price:0,emoji:"🍺",category:"Alcohol"}
-];
-let cart={};let adultConfirmed=false;
-function renderProducts(){document.getElementById('products').innerHTML=products.map(p=>`<article class="card"><div class="product-art">${p.emoji}</div><div class="eyebrow">${p.category}</div><h3>${p.name}</h3><p>${p.description}</p><div class="price">${p.price>0?'KES '+p.price.toLocaleString():'Price to be confirmed'}</div><button onclick="add(${p.id})">Add to cart</button></article>`).join('')}
-function add(id){let p=products.find(x=>x.id===id);if(p.category==="Alcohol"&&!adultConfirmed){document.getElementById('ageGate').style.display='grid';return}cart[id]=(cart[id]||0)+1;renderCart()}
-function renderCart(){let items=Object.entries(cart);document.getElementById('cartCount').textContent=items.reduce((n,[,q])=>n+q,0);let el=document.getElementById('cartItems');if(!items.length){el.textContent='Your cart is empty.';return}el.innerHTML=items.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><span>${p.emoji} ${p.name} × ${q}</span><button onclick="removeItem(${id})">Remove</button></div>`}).join('')}
-function removeItem(id){delete cart[id];renderCart()}
-function clearCart(){cart={};renderCart()}
-function confirmAge(){adultConfirmed=true;document.getElementById('ageGate').style.display='none';}
-function leaveSite(){document.getElementById('ageGate').innerHTML='<div class="gate"><h2>Thank you</h2><p>Please come back when you are of legal age to purchase alcohol.</p></div>'}
-document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();let items=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `${p.name} × ${q}`}).join('\n');if(!items){document.getElementById('orderOutput').innerHTML='<p class="notice">Add items to your cart before preparing an order.</p>';return}let msg=`LIQUID LUXE ORDER ENQUIRY\nName: ${document.getElementById('customerName').value}\nPhone: ${document.getElementById('customerPhone').value}\nDelivery: ${document.getElementById('customerAddress').value}\nItems:\n${items}\nNotes: ${document.getElementById('customerNotes').value}\nPlease confirm prices, stock, delivery, payment and any required age verification.`;document.getElementById('orderOutput').innerHTML=`<div class="notice"><strong>Order draft prepared</strong><p>Copy this message and send it to Liquid Luxe using your preferred messaging app.</p><pre style="white-space:pre-wrap;color:inherit">${msg.replace(/</g,'&lt;')}</pre><button onclick="copyOrder()">Copy order message</button></div>`;window.lastOrder=msg});
-function copyOrder(){if(window.lastOrder&&navigator.clipboard){navigator.clipboard.writeText(window.lastOrder).then(()=>alert('Order message copied.'))}else alert(window.lastOrder||'Prepare an order first.')}
-document.getElementById('year').textContent=new Date().getFullYear();
-renderProducts();renderCart();
-</script>
-</body>
-</html>
+let catalog=[],cart={};async function load(){try{let r=await fetch('./products.json');if(!r.ok)throw 0;catalog=await r.json();drawProducts()}catch(e){document.getElementById('products').textContent='Could not load products.json. Make sure it is uploaded beside index.html.'}}
+function price(v){return v!==null&&v!==''&&Number.isFinite(Number(v))?'KES '+Number(v).toLocaleString('en-KE'):'Price not set'}
+function drawProducts(){document.getElementById('products').innerHTML=catalog.map(p=>`<article class="card"><img class="photo" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><div class="eyebrow">${p.category||'Product'}</div><h3>${p.name}</h3><p>${p.description||''}</p><div class="price">${price(p.price)}</div><button onclick="add(${p.id})">Add to cart</button></article>`).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;drawCart()}function remove(id){delete cart[id];drawCart()}
+function drawCart(){let pairs=Object.entries(cart),sum=0;document.getElementById('count').textContent=pairs.reduce((n,x)=>n+x[1],0);document.getElementById('items').innerHTML=pairs.length?pairs.map(([id,q])=>{let p=catalog.find(x=>x.id==id);if(p.price!=null)sum+=Number(p.price)*q;return `<div class="row">${p.name} × ${q} — ${price(p.price)} <button onclick="remove(${id})">Remove</button></div>`}).join(''):'Your cart is empty.';document.getElementById('subtotal').textContent=pairs.length?'Known subtotal KES '+sum.toLocaleString()+' (delivery and unset prices excluded)':''}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();if(!Object.keys(cart).length){output.textContent='Add a product first.';return}let lines=Object.entries(cart).map(([id,q])=>{let p=catalog.find(x=>x.id==id);return p.name+' x '+q+' — '+price(p.price)}).join('\n');let msg='LIQUID LUXE ORDER\nName: '+name.value+'\nPhone: '+phone.value+'\nDelivery: '+address.value+'\nItems:\n'+lines+'\nNotes: '+notes.value+'\nPlease confirm final price, stock, delivery and payment.';window.draft=msg;output.innerHTML='<div class="notice"><p>Order message ready to copy:</p><pre id="draft" style="white-space:pre-wrap"></pre><button onclick="navigator.clipboard.writeText(window.draft)">Copy message</button></div>';document.getElementById('draft').textContent=msg});
+document.getElementById('year').textContent=new Date().getFullYear();load();
+</script></body></html>
