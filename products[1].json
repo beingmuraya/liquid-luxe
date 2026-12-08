@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Jaba Juice",
+    "category": "Beverage",
+    "description": "Add product details",
+    "price": null,
+    "image": "images/jaba-juice.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Premium Spirit",
+    "category": "Alcohol",
+    "description": "Replace with verified product details",
+    "price": null,
+    "image": "images/premium-spirit.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Wine Selection",
+    "category": "Alcohol",
+    "description": "Replace with verified product details",
+    "price": null,
+    "image": "images/wine.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Beer Selection",
+    "category": "Alcohol",
+    "description": "Replace with verified product details",
+    "price": null,
+    "image": "images/beer.jpg"
+  }
+]
