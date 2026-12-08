@@ -3,32 +3,24 @@
     "id": 1,
     "name": "Paps Strawberry",
     "category": "Jaba Juice",
-    "description": "Khat extract. Sweetner. Plant Fibre. Lemon Exctract. Strawberry extract",
-    "price": KES 850,
-    "image": "images/jaba-juice.jpg"
+    "description": "Khat extract, sweetener, plant fibre, lemon extract, strawberry extract.",
+    "price": 850,
+    "image": "images/strawberry.png"
   },
   {
     "id": 2,
     "name": "Paps Passion",
     "category": "Jaba Juice",
-    "description": "Khat exctract. Sweetner. Plant fibre. Lemon extract. Passion extract",
-    "price": KES 850,
-    "image": "images/premium-spirit.jpg"
+    "description": "Khat extract, sweetener, plant fibre, lemon extract, passion extract.",
+    "price": 850,
+    "image": "images/passion.png"
   },
   {
     "id": 3,
     "name": "Paps Peppermint",
     "category": "Jaba Juice",
-    "description": "Khat Extract. Sweetner. Plant Fibre. Lemon extract. Peppermint extract.",
-    "price": KES 850,
+    "description": "Khat extract, sweetener, plant fibre, lemon extract, peppermint extract.",
+    "price": 850,
     "image": "images/peppermint.png"
-  },
-  {
-    "id": 4,
-    "name": "Beer Selection",
-    "category": "Alcohol",
-    "description": "Replace with verified product details",
-    "price": null,
-    "image": "images/beer.jpg"
   }
 ]
